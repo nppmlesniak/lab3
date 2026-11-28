@@ -1,10 +1,7 @@
-"""Laboratorium 3: konsolowy rejestr zapisów na kursy."""
-
-
 def utworz_rejestr():
-    # Słownik pozwala odszukać zapisy po nazwie kursu.
-    # Zbiór przechowuje każde ID tylko raz i umożliwia użycie & oraz ^.
-    # Lista dopuszczałaby duplikaty, więc trzeba byłoby sprawdzać je ręcznie.
+    # slownik pozwala odszukac zapisy po nazwie kursu.
+    # zbior przechowuje kazde ID tylko raz i umozliwia uzycie operatorow & oraz ^.
+    # lista dopuszczalaby duplikaty, wiec trzebabyloby sprawdzac je recznie.
     return {
         "Python": {101, 102, 103},
         "Bazy danych": {102, 104},
@@ -13,7 +10,7 @@ def utworz_rejestr():
 
 
 def wyswietl_kursy(kursy):
-    print("Kursy i liczba zapisanych studentów:")
+    print("Kursy i liczba zapisanych studentow:")
     for nazwa, studenci in kursy.items():
         print(f"- {nazwa}: {len(studenci)}")
 
@@ -35,9 +32,8 @@ def odczytaj_id():
             if identyfikator > 0:
                 return identyfikator
     except ValueError:
-        # Python może odrzucić konwersję bardzo długiego ciągu cyfr.
         pass
-    print("Nieprawidłowy identyfikator. Podaj dodatnią liczbę całkowitą.")
+    print("Nieprawidlowy identyfikator. Podaj dodatnia liczbe całkowitą.")
     return None
 
 
