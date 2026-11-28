@@ -41,7 +41,6 @@ def dodaj_studenta(kursy, nazwa, identyfikator):
         studenci.add(identyfikator)
         print(f"Dodano studenta {identyfikator} do kursu {nazwa}")
 
-
 def usun_studenta(kursy, nazwa, identyfikator):
     studenci = kursy[nazwa]
     if identyfikator not in studenci:
@@ -50,14 +49,12 @@ def usun_studenta(kursy, nazwa, identyfikator):
         studenci.remove(identyfikator)
         print(f"Usunieto studenta {identyfikator} z kursu {nazwa}")
 
-
 def wyswietl_kursy_studenta(kursy, identyfikator):
     nazwy = [nazwa for nazwa, studenci in kursy.items() if identyfikator in studenci]
     if nazwy:
         print(f"Kursy studenta {identyfikator}: {', '.join(nazwy)}")
     else:
         print(f"Student {identyfikator} nie jest zapisany na zaden kurs")
-
 
 def porownaj_kursy(kursy, pierwszy, drugi, czy_wspolni):
     if czy_wspolni:
@@ -69,7 +66,6 @@ def porownaj_kursy(kursy, pierwszy, drugi, czy_wspolni):
     tekst = ", ".join(str(identyfikator) for identyfikator in sorted(wynik))
     print(f"{etykieta}: {tekst or 'brak'}")
 
-
 MENU = """
 === Rejestr kursow ===
 1. Wyswietl kursy i liczbe zapisanych studentow
@@ -79,7 +75,6 @@ MENU = """
 5. Wyswietl studentow zapisanych na oba kursy
 6. Wyswietl studentow zapisanych na dokladnie jeden kurs
 7. Zakończ program"""
-
 
 def main():
     kursy = utworz_rejestr()
