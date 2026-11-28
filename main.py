@@ -61,23 +61,23 @@ def wyswietl_kursy_studenta(kursy, identyfikator):
 
 def porownaj_kursy(kursy, pierwszy, drugi, czy_wspolni):
     if czy_wspolni:
-        wynik = kursy[pierwszy] & kursy[drugi]  # Część wspólna.
+        wynik = kursy[pierwszy] & kursy[drugi]  # czesc wspolna zbiorow
         etykieta = "Studenci zapisani na oba kursy"
     else:
-        wynik = kursy[pierwszy] ^ kursy[drugi]  # Różnica symetryczna.
-        etykieta = "Studenci zapisani na dokładnie jeden kurs"
+        wynik = kursy[pierwszy] ^ kursy[drugi]  # roznica symetryczna zbiorow
+        etykieta = "Studenci zapisani na dokladnie jeden kurs"
     tekst = ", ".join(str(identyfikator) for identyfikator in sorted(wynik))
     print(f"{etykieta}: {tekst or 'brak'}")
 
 
 MENU = """
-=== Rejestr kursów ===
-1. Wyświetl kursy i liczbę zapisanych studentów
+=== Rejestr kursow ===
+1. Wyswietl kursy i liczbe zapisanych studentow
 2. Dodaj studenta do kursu
-3. Usuń studenta z kursu
-4. Wyświetl kursy wybranego studenta
-5. Wyświetl studentów zapisanych na oba kursy
-6. Wyświetl studentów zapisanych na dokładnie jeden kurs
+3. Usun studenta z kursu
+4. Wyswietl kursy wybranego studenta
+5. Wyswietl studentow zapisanych na oba kursy
+6. Wyswietl studentow zapisanych na dokladnie jeden kurs
 7. Zakończ program"""
 
 
@@ -102,23 +102,21 @@ def main():
                 if identyfikator is not None:
                     wyswietl_kursy_studenta(kursy, identyfikator)
             elif wybor in ("5", "6"):
-                pierwszy = odczytaj_kurs(kursy, "Podaj nazwę pierwszego kursu: ")
+                pierwszy = odczytaj_kurs(kursy, "Podaj nazwe pierwszego kursu: ")
                 if pierwszy is None:
                     continue
-                drugi = odczytaj_kurs(kursy, "Podaj nazwę drugiego kursu: ")
+                drugi = odczytaj_kurs(kursy, "Podaj nazwe drugiego kursu: ")
                 if drugi is None:
                     continue
                 if pierwszy == drugi:
-                    print("Wybierz dwa różne kursy.")
+                    print("Wybierz dwa rozne kursy.")
                     continue
                 porownaj_kursy(kursy, pierwszy, drugi, czy_wspolni=(wybor == "5"))
             elif wybor == "7":
-                print("Do zobaczenia!")
                 break
             else:
                 print("Nieprawidłowa opcja. Wybierz liczbę od 1 do 7.")
         except (EOFError, KeyboardInterrupt):
-            print("\nZakończono program.")
             break
 
 
