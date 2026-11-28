@@ -8,21 +8,18 @@ def utworz_rejestr():
         "Sieci": {101, 104, 105},
     }
 
-
 def wyswietl_kursy(kursy):
     print("Kursy i liczba zapisanych studentow:")
     for nazwa, studenci in kursy.items():
         print(f"- {nazwa}: {len(studenci)}")
 
-
-def odczytaj_kurs(kursy, komunikat="Podaj nazwę kursu: "):
+def odczytaj_kurs(kursy, komunikat="Podaj nazwe kursu: "):
     wpis = input(komunikat).strip().casefold()
     for nazwa in kursy:
         if nazwa.casefold() == wpis:
             return nazwa
-    print("Nie ma kursu o podanej nazwie.")
+    print("Nie ma kursu o podanej nazwie")
     return None
-
 
 def odczytaj_id():
     wpis = input("Podaj identyfikator studenta: ").strip()
@@ -33,17 +30,16 @@ def odczytaj_id():
                 return identyfikator
     except ValueError:
         pass
-    print("Nieprawidlowy identyfikator. Podaj dodatnia liczbe całkowitą.")
+    print("Nieprawidlowy identyfikator")
     return None
-
 
 def dodaj_studenta(kursy, nazwa, identyfikator):
     studenci = kursy[nazwa]
     if identyfikator in studenci:
-        print(f"Student {identyfikator} jest już zapisany na kurs {nazwa}.")
+        print(f"Student {identyfikator} jest już zapisany na kurs {nazwa}")
     else:
         studenci.add(identyfikator)
-        print(f"Dodano studenta {identyfikator} do kursu {nazwa}.")
+        print(f"Dodano studenta {identyfikator} do kursu {nazwa}")
 
 
 def usun_studenta(kursy, nazwa, identyfikator):
@@ -52,7 +48,7 @@ def usun_studenta(kursy, nazwa, identyfikator):
         print(f"Student {identyfikator} nie jest zapisany na kurs {nazwa}.")
     else:
         studenci.remove(identyfikator)
-        print(f"Usunięto studenta {identyfikator} z kursu {nazwa}.")
+        print(f"Usunieto studenta {identyfikator} z kursu {nazwa}")
 
 
 def wyswietl_kursy_studenta(kursy, identyfikator):
@@ -60,7 +56,7 @@ def wyswietl_kursy_studenta(kursy, identyfikator):
     if nazwy:
         print(f"Kursy studenta {identyfikator}: {', '.join(nazwy)}")
     else:
-        print(f"Student {identyfikator} nie jest zapisany na żaden kurs.")
+        print(f"Student {identyfikator} nie jest zapisany na zaden kurs")
 
 
 def porownaj_kursy(kursy, pierwszy, drugi, czy_wspolni):
